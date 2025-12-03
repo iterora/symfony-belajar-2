@@ -1,0 +1,27 @@
+CREATE OR REPLACE TABLE `user` (
+	`user_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
+	`username` VARCHAR(60),
+	`email` VARCHAR(80),
+	`password` VARCHAR(255),
+	PRIMARY KEY(`user_id`)
+);
+
+CREATE OR REPLACE TABLE `role` (
+	`role_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
+	`name` VARCHAR(80),
+	PRIMARY KEY(`role_id`)
+);
+
+CREATE OR REPLACE TABLE `user_role` (
+	`user_role_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
+	`user_id` TINYINT UNSIGNED,
+	`role_id` TINYINT UNSIGNED,
+	PRIMARY KEY(`user_role_id`)
+);
+
+ALTER TABLE `user`
+    ADD FOREIGN KEY(`user_id`) REFERENCES `user_role`(`user_id`)
+        ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `role`
+    ADD FOREIGN KEY(`role_id`) REFERENCES `user_role`(`role_id`)
+        ON UPDATE NO ACTION ON DELETE NO ACTION;
