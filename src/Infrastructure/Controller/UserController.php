@@ -63,6 +63,7 @@ class UserController extends AbstractController
         try {
             $user->runValidation($payload, $validation);
 
+            // mapping dari payload ke entity
             $user = $serializer->fromArray($payload,User::class);
 
             $passwordHasher = PasswordHasherFactory::passwordHasherService($passwordHasher);
@@ -73,19 +74,12 @@ class UserController extends AbstractController
 
         } catch (ValidationException $e) {
 
-            // kenapa pakai array_values??
-            // karena jika tidak menggunakannya
-            // maka nilai error akan menjadi array key value
-            // akan menyulitkan user API karena berbeda response
-            // errornya dari throw exception array larik biasa [1,2,3]
-            // ketika error validation menjadi [1=>A,2=>B]
-            // terlebih di bahasa Java
-            return $this->apiResponse->responseUnprocessableEntity(array_values($validation->getErrors()));
+            return $this->apiResponse->responseUnprocessableEntity($validation->getErrors());
 
         }catch (NotStrongPasswordException $exception){
 
             return $this->apiResponse->responseUnprocessableEntity(
-                [$exception->getMessage()],"input error",$exception->getCode());
+                null, $exception->getMessage(),$exception->getCode());
 
         }catch (EmailAlreadyUsedException $exception){
             return $this->apiResponse->responseConflict($exception->getMessage());
