@@ -156,8 +156,7 @@ class ApiResponse
     }
 
     /**
-     * 422 Unprocessable Entity
-     * Khusus validasi input (lebih tepat daripada 400).
+     * Khusus validasi input
      */
     public function responseUnprocessableEntity(?array $error = null, string $message = "validation error", int $code = 422)
     {
