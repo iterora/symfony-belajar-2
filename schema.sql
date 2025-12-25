@@ -1,27 +1,34 @@
-CREATE OR REPLACE TABLE `user` (
-	`user_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
-	`username` VARCHAR(60),
-	`email` VARCHAR(80),
-	`password` VARCHAR(255),
-	PRIMARY KEY(`user_id`)
+CREATE TABLE `users` (
+                         `user_id` VARCHAR(255) NOT NULL,
+                         `username` VARCHAR(60) NOT NULL,
+                         `email` VARCHAR(80) NOT NULL,
+                         `password` VARCHAR(255) NOT NULL,
+                         `banned` BOOLEAN NOT NULL DEFAULT FALSE,
+                         PRIMARY KEY (`user_id`)
 );
 
-CREATE OR REPLACE TABLE `role` (
-	`role_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
-	`name` VARCHAR(80),
-	PRIMARY KEY(`role_id`)
+CREATE TABLE `roles` (
+                         `role_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
+                         `name` VARCHAR(80) NOT NULL,
+                         PRIMARY KEY (`role_id`)
 );
 
-CREATE OR REPLACE TABLE `user_role` (
-	`user_role_id` TINYINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE,
-	`user_id` TINYINT UNSIGNED,
-	`role_id` TINYINT UNSIGNED,
-	PRIMARY KEY(`user_role_id`)
+CREATE TABLE `user_roles` (
+                              `user_id` VARCHAR(255) NOT NULL,
+                              `role_id` TINYINT UNSIGNED NOT NULL,
+                              PRIMARY KEY (`user_id`, `role_id`)
 );
 
-ALTER TABLE `user`
-    ADD FOREIGN KEY(`user_id`) REFERENCES `user_role`(`user_id`)
-        ON UPDATE NO ACTION ON DELETE NO ACTION;
-ALTER TABLE `role`
-    ADD FOREIGN KEY(`role_id`) REFERENCES `user_role`(`role_id`)
-        ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `user_roles`
+    ADD CONSTRAINT fk_user_roles_user
+        FOREIGN KEY (`user_id`)
+            REFERENCES `users`(`user_id`)
+            ON UPDATE NO ACTION
+            ON DELETE CASCADE;
+
+ALTER TABLE `user_roles`
+    ADD CONSTRAINT fk_user_roles_role
+        FOREIGN KEY (`role_id`)
+            REFERENCES `roles`(`role_id`)
+            ON UPDATE NO ACTION
+            ON DELETE CASCADE;

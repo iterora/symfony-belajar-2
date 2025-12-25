@@ -8,7 +8,19 @@ class User
     private string $username;
     private string $email;
     private string $password;
+    private bool $banned;
     private ?array $roles;
+
+    public function isBanned(): bool
+    {
+        return $this->banned;
+    }
+
+    public function setBanned(bool $banned): void
+    {
+        $this->banned = $banned;
+    }
+
     public function getId(): ?int
     {
         return $this->id;
