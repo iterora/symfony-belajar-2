@@ -28,13 +28,15 @@ class UserService
     public function register(User $user, PasswordHasherService $passwordHasher)
     {
         try {
-            $user = $this->repository->getUserByEmail($user->getEmail());
+//            $user = $this->repository->getUserByEmail($user->getEmail());
 
             // hash password
             $passwordHasher->hashPassword($user->getPassword());
 
+            $user->setBanned(false);
+
             // save data to database
-            $this->logger->info("success create new user",['user'=>serialize($user)]);
+            $this->logger->info("success create new user",['user'=>$user->getEmail()]);
 
         }catch (DataNotFoundException $exception){
 
